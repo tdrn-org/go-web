@@ -1,1 +1,7 @@
-# go-web-svelte
+## Go web application code shared between my projects
+[![GoDoc](https://godoc.org/github.com/tdrn-org/go-web?status.svg)](https://godoc.org/github.com/tdrn-org/go-web)
+[![Build](https://github.com/tdrn-org/go-web/actions/workflows/build.yml/badge.svg)](https://github.com/tdrn-org/go-web/actions/workflows/build.yml)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=tdrn-org_go-web&metric=coverage)](https://sonarcloud.io/summary/new_code?id=tdrn-org_go-web)
+
+## License
+This project is subject to the the MIT License (see the [LICENSE](./LICENSE) file for details).
