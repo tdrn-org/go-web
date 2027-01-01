@@ -13,6 +13,22 @@ import (
 	"golang.org/x/text/language"
 )
 
+// LocalePath retrieves the local path from the given
+// most specific locale up to the most unspecific root
+// locale ([language.Und]).
+func LocalePath(locale language.Tag) []language.Tag {
+	path := make([]language.Tag, 0)
+	currentLocale := locale
+	for {
+		path = append(path, currentLocale)
+		if currentLocale.IsRoot() {
+			break
+		}
+		currentLocale = currentLocale.Parent()
+	}
+	return path
+}
+
 // DefaultLocale gets the applications default [language.Tag].
 // The list of supported languages is set via [Init]. The first
 // first locale is considered the default locale.

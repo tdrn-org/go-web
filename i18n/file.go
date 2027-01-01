@@ -15,32 +15,21 @@ import (
 // FileNames generates the possible localized file names in descending order
 // of specificity.
 func FileNames(name string, locale language.Tag) []string {
-	localeFull := locale.String()
-	localeBase, _ := locale.Base()
+	localePath := LocalePath(locale)
+	names := make([]string, 0, len(localePath))
+	prefix := ""
+	suffix := name
 	split := strings.LastIndex(name, ".")
-	if split <= 0 {
-		return uniqueFileNames(
-			localeFull+name,
-			localeBase.String()+name,
-			name)
+	if split > 0 {
+		prefix = name[:split] + "_"
+		suffix = name[split:]
 	}
-	prefix := name[:split]
-	suffix := name[split:]
-	return uniqueFileNames(
-		prefix+"_"+localeFull+suffix,
-		prefix+"_"+localeBase.String()+suffix,
-		name)
-}
-
-func uniqueFileNames(names ...string) []string {
-	last := ""
-	unique := make([]string, 0, len(names))
-	for _, name := range names {
-		if name == last {
-			continue
+	for _, l := range localePath {
+		if l != language.Und {
+			names = append(names, prefix+l.String()+suffix)
+		} else {
+			names = append(names, name)
 		}
-		unique = append(unique, name)
-		last = name
 	}
-	return unique
+	return names
 }
